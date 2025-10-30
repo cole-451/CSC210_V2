@@ -1,0 +1,60 @@
+<!DOCTYPE html> 
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name = "description" content = "guess...">
+        <link rel="stylesheet" href="main.css">
+
+        <title>find my guess...</title>
+
+    </head>
+    <body>
+        <header>
+            <h1> guess a number... </h1>
+            <div class="guessform">
+                <input type="text" placeholder="type your number here..." id="input">
+                <input type="button" placeholder="submit" title="Submit" id="submit">
+
+            </div>
+            
+            <script>
+                var randNum = Math.floor( Math.random() * 100 ) + 1;
+                var guess = 1;
+
+                document.getElementById("submit").onclick = function(){ //on click event. once you click submit, this runs.
+                    var answer = document.getElementById("input").value;
+
+                    if(answer==randNum){
+                        alert("good job!!! you found that at guess number " + guess);
+                        // say you won and give a gif using InnerHTML
+                        var img = document.createElement("img"); //creates an image
+                        img.src = ""
+                        img.width = 300;
+                        document.body.appendChild(img); // adds image to the Body section of the HTML
+                    }
+                    else if(answer > randNum){
+                        guess++
+                        alert("too high buddy... try again")
+                        document.getElementById("input").value = "";
+                    }
+                    else if(answer < randNum){
+                        guess++
+                        alert("too low buddy... try again")
+                        document.getElementById("input").value = "";
+                    }
+
+                }
+                
+            </script>
+        </header>
+        <hr/>
+        <main>
+            
+            
+           
+            
+        </main>
+        <footer><i>©2025 by Cole Neely</i></footer>
+    </body>
+    
+</html>
